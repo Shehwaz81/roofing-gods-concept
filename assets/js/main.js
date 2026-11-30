@@ -323,6 +323,7 @@ if (roof) {
   }
 
   const tick = now => {
+    if (!innerHeight) return requestAnimationFrame(tick);   // tab opened in the background has no height yet
     const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now;
     const vh = innerHeight, s = clamp((scrollY - stage.offsetTop) / vh, 0, 20);
     const e = smooth(0.12, 0.95, s);
