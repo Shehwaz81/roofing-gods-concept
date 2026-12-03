@@ -293,9 +293,17 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}
 }
 
-@media (max-width:700px){.concept{font-size:.7rem;justify-content:flex-start}}
+@media (max-width:700px){
+  :root{--demo-h:2.35rem;--nav-h:6.35rem}
+  .concept{font-size:.7rem;justify-content:flex-start;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.2}
+}
+@media (max-width:350px){:root{--demo-h:3.1rem;--nav-h:7.1rem}}
 
 /* the chosen layer and the phone number carry the halo yellow */
 .js-3d .layer h3{color:var(--ink);background:linear-gradient(var(--gold),var(--gold)) 0 92%/100% .32em no-repeat;display:inline}
 .steps li::before{color:var(--ink)}
 .book__phone,.reviews__since{color:var(--ink)}
+
+/* session 2: the sample review quotes were removed; this marks where real ones go */
+.reviews__slot{grid-column:1/-1;margin:0;padding:1.4rem 1.5rem;border:2px dashed var(--ink-2);color:var(--ink-2);font-weight:500;line-height:1.4;max-width:46rem}
+.reviews__slot strong{display:block;color:var(--ink);font-weight:700}
